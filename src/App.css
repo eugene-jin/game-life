@@ -33,20 +33,36 @@ header p {
   color: #94a3b8;
 }
 
-.canvas-wrapper {
+.canvas-panel {
   display: grid;
   grid-template-columns: 3fr 1fr;
   gap: 1rem;
-  align-items: center;
+  align-items: start;
+}
+
+.canvas-viewport {
+  border: 2px solid #0ea5e9;
+  border-radius: 10px;
+  background: #030711;
+  padding: 0.75rem;
+  overflow: auto;
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.6);
 }
 
 canvas {
-  width: 100%;
-  max-width: 768px;
+  display: block;
+  width: auto;
   height: auto;
-  border: 2px solid #0ea5e9;
-  border-radius: 8px;
+  border-radius: 6px;
   background: #030711;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+
+.canvas-hint {
+  margin: 0.65rem 0 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
 }
 
 .simulation-stats {
@@ -114,8 +130,36 @@ canvas {
   color: #94a3b8;
 }
 
+.controls-patterns {
+  border-top: 1px solid rgba(14, 165, 233, 0.2);
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pattern-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9dd4ff;
+}
+
+.pattern-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pattern-actions button {
+  background: #0ea5e9;
+  color: #020617;
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+}
+
 @media (max-width: 768px) {
-  .canvas-wrapper {
+  .canvas-panel {
     grid-template-columns: 1fr;
   }
 

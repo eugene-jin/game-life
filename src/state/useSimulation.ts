@@ -76,6 +76,7 @@ export function useSimulation({ rows, cols, initialSpeed = 400 }: UseSimulationO
     toggle,
     reset,
     replaceGrid,
+    setGrid,
     setSpeed,
   }
 }

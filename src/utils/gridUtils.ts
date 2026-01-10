@@ -26,3 +26,23 @@ export function buildGridFromPattern(
 
   return grid
 }
+
+export function createRandomGrid(
+  rows: number,
+  cols: number,
+  minDensity = 0.2,
+  maxDensity = 0.35,
+): Grid {
+  const grid = createEmptyGrid(rows, cols)
+  const min = Math.max(0, Math.min(minDensity, maxDensity))
+  const max = Math.min(1, Math.max(minDensity, maxDensity))
+  const density = Math.random() * (max - min) + min
+
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      grid[row][col] = Math.random() < density ? 1 : 0
+    }
+  }
+
+  return grid
+}
