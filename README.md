@@ -15,13 +15,13 @@ Each Make target can be run directly (`make dev`, `make build`, etc.) or by invo
 
 ## Docker
 
-Use the containerized workflow when you want a production-like build (Node runs only during the build stage and the runtime is minimal nginx). The health endpoint at `http://localhost:8080/health` is a static file baked into the build.
+Use the containerized workflow when you want a production-like build (Node runs only during the build stage and the runtime is minimal nginx). The health endpoint at `http://localhost:8880/health` is a static file baked into the build.
 
-1. `make up` – builds the app via Docker (`docker compose up -d --build`) and exposes it on port `8080`.
+1. `make up` – builds the app via Docker (`docker compose up -d --build`) and exposes it on port `8880`.
 2. `make down` – stops/removes the container set (`docker compose down`).
-3. `make smoke` – verifies both `/health` and `/` respond (`curl -fsS http://localhost:8080/health` followed by `curl -fsS http://localhost:8080/`).
+3. `make smoke` – verifies both `/health` and `/` respond (`curl -fsS http://localhost:8880/health` followed by `curl -fsS http://localhost:8880/`).
 
 ### Troubleshooting
 
-- If port `8080` is already in use, stop the conflicting service or edit the `ports` mapping in `docker-compose.yml` and rerun `make down`/`make up`.
+- If port `8880` is already in use, stop the conflicting service or edit the `ports` mapping in `docker-compose.yml` and rerun `make down`/`make up`.
 - After dependency changes or if the image seems stale, force a rebuild with `docker compose build --no-cache` (or simply `make up` which already rebuilds) before running `make smoke`.

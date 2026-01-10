@@ -19,5 +19,5 @@ down:
 	docker compose down
 
 smoke:
-	curl -fsS http://localhost:8080/health
-	curl -fsS http://localhost:8080/
+	curl -fsS http://localhost:8880/health
+	curl -fsS http://localhost:8880/
