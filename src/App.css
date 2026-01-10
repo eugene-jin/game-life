@@ -1,0 +1,125 @@
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #020617;
+  color: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #0f172a, #020617 70%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  letter-spacing: 0.05em;
+}
+
+header p {
+  margin: 0.25rem 0 0;
+  color: #94a3b8;
+}
+
+.canvas-wrapper {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+canvas {
+  width: 100%;
+  max-width: 768px;
+  height: auto;
+  border: 2px solid #0ea5e9;
+  border-radius: 8px;
+  background: #030711;
+}
+
+.simulation-stats {
+  background: rgba(2, 6, 23, 0.8);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  border: 1px solid rgba(14, 165, 233, 0.4);
+}
+
+.controls {
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 14px;
+  padding: 1rem;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.controls button,
+.controls select,
+.controls input[type='range'] {
+  border-radius: 6px;
+  border: none;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.95rem;
+}
+
+.controls button {
+  background: #14b8a6;
+  color: #020617;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.controls button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.controls-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: #cbd5f5;
+}
+
+.controls span {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+  .canvas-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    padding: 0.75rem;
+  }
+}
